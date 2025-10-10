@@ -1,11 +1,25 @@
 import express from "express";
+import env from "dotenv";
+import mongoose from "mongoose";
+
+// Load environment variables from .env file
+env.config();
+
+const PORT = process.env.PORT || 8000;
 
 const app = express();
 
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
   res.send("Hello World!");
 });
 
-app.listen(3000, () => {
-  console.log("Server started on port 3000");
+app.listen(PORT, async () => {
+  console.log(`Server started on port ${PORT}`);
+
+  try {
+    await mongoose.connect(process.env.MONGODB_URI as string);
+    console.log("Connected to MongoDB");
+  } catch (error) {
+    console.error("Error connecting to MongoDB: ", error);
+  }
 });
