@@ -2,7 +2,7 @@ import express from 'express';
 import env from 'dotenv';
 import mongoose from 'mongoose';
 import MovieRoutes from './routes/movie.routes.ts';
-import bodyParser from 'body-parser';
+// import bodyParser from 'body-parser';
 
 // Load environment variables from .env file
 env.config();
@@ -10,8 +10,8 @@ env.config();
 const PORT = process.env.PORT || 8000;
 const app = express();
 
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 MovieRoutes(app);
 
