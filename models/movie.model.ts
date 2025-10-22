@@ -21,7 +21,7 @@ const movieSchema = new Schema(
     language: {
       type: [String],
       required: true,
-      default: "English",
+      default: ["English"],
     },
     releaseDate: {
       type: String,
